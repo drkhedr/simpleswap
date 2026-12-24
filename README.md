@@ -1,4 +1,11 @@
-# **SimpleSwap.io API Python Package**
+# SimpleSwap.io API Python package
+
+[![PyPI](https://img.shields.io/pypi/v/simpleswap)](https://pypi.org/project/simpleswap/)
+[![Tests](https://github.com/drkhedr/simpleswap/actions/workflows/tests.yml/badge.svg)](https://github.com/drkhedr/simpleswap/actions/workflows/tests.yml)
+
+A small Python client for the [SimpleSwap](https://simpleswap.io) cryptocurrency exchange
+API, published on PyPI. Responses come back as objects (`currency.name` rather than `currency["name"]`),
+an invalid API key raises `BaseSimpleSwapException`, and every request has a 30-second timeout.
 
 ## How to install?
 
@@ -179,3 +186,14 @@ Visit my websites:
 
 - [drkhedr.com](https://drkhedr.com)
 - [codingtelegrambots.com](https://codingtelegrambots.com)
+
+---
+
+## Running the tests
+
+The tests mock the HTTP calls, so they need no API key or network:
+
+```shell
+pip install requests
+python -m unittest discover -s tests -v
+```
